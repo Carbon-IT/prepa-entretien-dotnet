@@ -364,7 +364,7 @@ details.q[open] .chev { transform: rotate(180deg); }
       <div class="band-titles">
         <p class="eyebrow">Carbon IT · Préparation candidat</p>
         <h1>Questions ouvertes <span>.NET</span></h1>
-        <p class="lede">Questions complémentaires relevées en entretien technique .NET : fondamentaux .NET, qualité, observabilité et un cas pratique sur le fonctionnement agile de l'équipe. Même principe : formule ta réponse à voix haute, puis déplie pour comparer.</p>
+        <p class="lede">Questions complémentaires relevées en entretien technique .NET : fondamentaux .NET, qualité, observabilité, un cas pratique sur le fonctionnement agile de l'équipe et des questions de soft skills. Même principe : formule ta réponse à voix haute, puis déplie pour comparer.</p>
       </div>
       <div class="band-actions">
         <a class="btn sm" href="#main">Commencer</a>
@@ -658,6 +658,155 @@ Propagators.DefaultTextMapPropagator.Inject(
             <li><strong>Apprendre</strong> : post-mortem sans blâme (« blameless »), puis action concrète : test manquant, alerte, critère d'acceptation à préciser.</li>
           </ul>
           <div class="note trap"><strong>Piège</strong>Deux mauvaises réponses : rejeter la faute (« le PO avait mal spécifié », « la QA aurait dû voir ») ou tout porter seul sans prévenir. Ce qui est attendu : ownership et transparence.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ 5. Soft skills ============ -->
+    <section class="block" id="soft-skills" data-title="Soft skills">
+      <div class="block-head">
+        <svg class="hexmark" viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,2 30,9.5 30,24.5 17,32 4,24.5 4,9.5" fill="none" style="stroke:var(--green)" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div><h2>Soft skills</h2><p>Ta façon de travailler, ton recul et ce que tu apportes à une équipe. Pas de bonne réponse unique : on écoute ton raisonnement et tes exemples.</p></div>
+      </div>
+
+      <details class="q" data-id="soft-clean-archi">
+        <summary><span class="state"></span><span class="q-text">Que peux-tu me dire sur la Clean Architecture ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Question très ouverte : on teste autant ta capacité à structurer une explication que ta connaissance du sujet. Va du principe au concret, puis donne ton avis.</p>
+          <ul>
+            <li><strong>Le principe en une phrase</strong> : les dépendances pointent vers le métier, l'infrastructure est un détail branché à l'extérieur.</li>
+            <li><strong>Les couches</strong> : Domain, Application, Infrastructure, Présentation (le détail est dans la section « Qualité, tests et architecture »).</li>
+            <li><strong>Ton vécu</strong> : un projet où tu l'as appliquée, ce que ça a facilité (tests, changement de techno) et ce qui a coûté (mapping, nombre de projets).</li>
+            <li><strong>Ton avis</strong> : quand tu la choisirais, quand tu préférerais plus simple (Vertical Slice, simple découpage en couches).</li>
+          </ul>
+          <div class="note tip"><strong>Conseil</strong>Structure ta réponse en 3 temps : définition, exemple vécu, limites. Deux minutes suffisent, laisse l'interlocuteur creuser.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-ia" data-hot>
+        <summary><span class="state"></span><span class="q-text">Quand utilises-tu l'IA pour le développement, et quand t'en passes-tu ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">On attend un usage assumé et maîtrisé : l'IA accélère, mais tu restes responsable de chaque ligne livrée.</p>
+          <ul>
+            <li><strong>Quand je l'utilise</strong> : code répétitif (mapping, DTO, tests de cas limites), exploration d'une API ou d'une librairie, explication d'un code legacy, premier jet de requête SQL ou de regex, revue rapide avant PR.</li>
+            <li><strong>Quand je m'en passe</strong> : décisions d'architecture et de modélisation métier, code sensible (sécurité, calculs financiers) sans relecture attentive, apprentissage d'une notion de fond que je veux vraiment comprendre.</li>
+            <li><strong>Mes garde-fous</strong> : je relis et je comprends tout ce que je garde, je teste, je ne colle jamais de données client ou de secrets dans un outil non validé par l'entreprise.</li>
+          </ul>
+          <div class="note trap"><strong>Piège</strong>Deux extrêmes à éviter : « je ne l'utilise jamais » (manque de curiosité) et « je génère tout » (perte de maîtrise). Cite les outils réels que tu utilises (Copilot, Claude, Cursor…) et un exemple où l'IA s'est trompée et où tu l'as détecté.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-apport" data-hot>
+        <summary><span class="state"></span><span class="q-text">Que peux-tu nous apporter ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Relie tes forces au besoin du client ou de l'équipe. Une réponse générique (« je suis motivé et rigoureux ») ne marque pas.</p>
+          <ul>
+            <li><strong>Prépare-toi</strong> : relis l'offre ou le contexte de mission (stack, enjeux, taille d'équipe) et choisis 2 ou 3 atouts qui y répondent.</li>
+            <li><strong>Technique</strong> : une compétence précise utile ici (ex. : migration .NET Framework → .NET 8, mise en place de tests, observabilité).</li>
+            <li><strong>Humain</strong> : ce que tu apportes à l'équipe (partage, documentation, regard neuf, énergie, facilité à poser des questions).</li>
+            <li><strong>Une preuve</strong> pour chaque atout : un fait tiré de tes missions.</li>
+          </ul>
+          <div class="note tip"><strong>Conseil</strong>Format court : « Je peux vous apporter X, parce que sur ma mission Y j'ai fait Z. » Termine en montrant que tu as aussi envie d'apprendre d'eux.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-proposition">
+        <summary><span class="state"></span><span class="q-text">Quelle est la dernière fois que tu as été force de proposition sur un choix technique ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Question comportementale : on veut une histoire réelle, datée, avec un résultat. Prépare-la à l'avance avec la méthode STAR.</p>
+          <ul>
+            <li><strong>Situation</strong> : le contexte (projet, équipe, contrainte).</li>
+            <li><strong>Tâche</strong> : le problème que tu as identifié.</li>
+            <li><strong>Action</strong> : ce que tu as proposé, comment tu l'as argumenté (POC, comparatif, chiffres) et comment tu as embarqué l'équipe.</li>
+            <li><strong>Résultat</strong> : ce que ça a changé, mesurable si possible (temps de build, nombre de bugs, temps de réponse).</li>
+          </ul>
+          <div class="note tip"><strong>Conseil</strong>Une proposition refusée est aussi un bon exemple, si tu expliques ce que tu as appris et comment tu as accepté la décision collective. Ça montre que tu proposes sans imposer.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-pr" data-hot>
+        <summary><span class="state"></span><span class="q-text">Qu'est-ce qu'une bonne PR ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Une bonne PR est facile à relire et sûre à fusionner. Elle respecte le temps du relecteur.</p>
+          <ul>
+            <li><strong>Petite et ciblée</strong> : un seul sujet, pas de refacto opportuniste mélangée à une fonctionnalité.</li>
+            <li><strong>Description claire</strong> : le pourquoi, le lien vers le ticket, ce qui a changé, comment tester, captures si UI.</li>
+            <li><strong>Prête</strong> : CI verte, tests ajoutés, pas de code mort ni de <code>Console.WriteLine</code> oublié, auto-relecture faite avant de demander une revue.</li>
+            <li><strong>Commits lisibles</strong> : messages explicites, historique propre.</li>
+            <li><strong>Côté revue</strong> : commentaires bienveillants et argumentés, distinguer le bloquant de la suggestion, répondre à chaque remarque.</li>
+          </ul>
+          <div class="note tip"><strong>Conseil</strong>Parle aussi de ta posture de relecteur : une PR, c'est un échange d'équipe, pas un examen.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-clean-code">
+        <summary><span class="state"></span><span class="q-text">Qu'est-ce qu'un code propre ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Un code propre se lit facilement et se modifie sans peur. Il est écrit pour le prochain développeur, qui sera peut-être toi dans six mois.</p>
+          <ul>
+            <li><strong>Lisible</strong> : nommage explicite, méthodes courtes qui font une seule chose, peu d'imbrications.</li>
+            <li><strong>Simple</strong> : KISS, YAGNI, pas d'abstraction prématurée. DRY sans excès.</li>
+            <li><strong>Testé</strong> : les tests sécurisent le changement et documentent le comportement.</li>
+            <li><strong>Cohérent</strong> : conventions de l'équipe respectées, formatage automatique (<code>.editorconfig</code>, analyseurs).</li>
+            <li><strong>Principes</strong> : SOLID comme repères, pas comme dogme.</li>
+          </ul>
+          <div class="note trap"><strong>Piège</strong>Réciter SOLID ne suffit pas. Donne un exemple concret : une méthode de 200 lignes que tu as découpée, un nommage qui t'a fait perdre du temps.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-commentaires">
+        <summary><span class="state"></span><span class="q-text">Aimes-tu charger ton code de commentaires ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Non : le code doit se suffire pour dire <em>quoi</em> et <em>comment</em>. Le commentaire sert à expliquer le <em>pourquoi</em> quand le code ne peut pas le dire.</p>
+          <ul>
+            <li><strong>À éviter</strong> : commentaires qui paraphrasent le code (<code>// incrémente i</code>), code commenté laissé en place (git s'en souvient), commentaires obsolètes qui mentent.</li>
+            <li><strong>Utiles</strong> : règle métier non évidente, contournement d'un bug externe, choix de performance contre-intuitif, lien vers un ticket ou une doc.</li>
+            <li><strong>Documentation d'API</strong> : les commentaires XML (<code>///</code>) sur une API publique ou une librairie partagée ont leur place (Swagger, IntelliSense).</li>
+            <li>Si un bloc a besoin d'un commentaire pour être compris, se demander d'abord s'il ne faut pas l'extraire dans une méthode bien nommée.</li>
+          </ul>
+          <div class="note tip"><strong>Conseil</strong>Formule simple à retenir : « le code dit comment, le commentaire dit pourquoi ».</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-metier" data-hot>
+        <summary><span class="state"></span><span class="q-text">Doit-on toujours dire oui au métier ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Non, mais on ne dit pas non sèchement non plus. On comprend le besoin réel derrière la demande, puis on propose la meilleure solution en exposant les compromis.</p>
+          <ul>
+            <li><strong>Comprendre</strong> : demander le pourquoi. La demande exprimée est souvent une solution, le besoin est derrière.</li>
+            <li><strong>Éclairer</strong> : chiffrer le coût, les risques (sécurité, dette, performance, délai), proposer des alternatives ou un découpage (MVP).</li>
+            <li><strong>Laisser arbitrer</strong> : la priorisation revient au PO / métier, mais avec toutes les cartes en main.</li>
+            <li><strong>Limites non négociables</strong> : sécurité, légalité (RGPD), intégrité des données. Là, on alerte clairement et on escalade si besoin.</li>
+          </ul>
+          <div class="note trap"><strong>Piège</strong>« Oui à tout » montre un exécutant, « non » un développeur rigide. La bonne posture : « oui, et voici ce que ça implique » ou « non, mais voici ce que je propose ». Un exemple vécu de négociation rend la réponse crédible.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-proactif">
+        <summary><span class="state"></span><span class="q-text">Qu'est-ce qu'un développeur pro-actif ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">C'est un développeur qui n'attend pas qu'on lui dise quoi faire pour améliorer les choses, tout en restant aligné avec l'équipe.</p>
+          <ul>
+            <li>Il <strong>anticipe</strong> : signale un risque ou une ambiguïté dans un ticket avant de coder, prévient tôt quand il est bloqué ou en retard.</li>
+            <li>Il <strong>améliore</strong> : laisse le code un peu plus propre qu'il ne l'a trouvé (règle du boy scout), propose des outils ou des process.</li>
+            <li>Il <strong>s'implique</strong> : surveille ses fonctionnalités en production, aide les collègues, documente.</li>
+            <li>Il <strong>apprend</strong> : veille technique, partage ses découvertes.</li>
+          </ul>
+          <div class="note trap"><strong>Piège</strong>Pro-actif ne veut pas dire agir seul dans son coin : refondre un module sans en parler à l'équipe, c'est de l'initiative mal placée. Propose, puis agis avec l'accord de l'équipe.</div>
+        </div>
+      </details>
+
+      <details class="q" data-id="soft-junior" data-hot>
+        <summary><span class="state"></span><span class="q-text">Pourquoi prendre un jeune développeur comme toi plutôt qu'un confirmé ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Ne te dévalorise pas et ne prétends pas être un senior. Assume ton profil et transforme-le en atout.</p>
+          <ul>
+            <li><strong>Capacité d'apprentissage</strong> : montre à quelle vitesse tu as monté en compétence (une techno apprise sur une mission, une formation suivie seul).</li>
+            <li><strong>Regard neuf</strong> : pratiques récentes (.NET moderne, IA, CI/CD), pas d'habitudes figées, tu poses les questions qui font avancer.</li>
+            <li><strong>Investissement long terme</strong> : un profil qu'on forme aux pratiques de l'équipe, motivé et qui grandit avec le projet.</li>
+            <li><strong>Lucidité</strong> : tu connais tes axes de progression et tu sais demander de l'aide au bon moment, ce qui limite les risques.</li>
+          </ul>
+          <div class="note tip"><strong>Conseil</strong>Termine par un fait : « sur ma dernière mission, j'ai pris en main X en deux semaines et livré Y ». Un exemple concret vaut plus que des qualités affirmées.</div>
         </div>
       </details>
     </section>
