@@ -493,6 +493,45 @@ details.q[open] .chev { transform: rotate(180deg); }
         </div>
       </details>
 
+      <details class="q" data-id="validation-placement">
+        <summary><span class="state"></span><span class="q-text">Dans ton service, <code>AddMovie</code> appelle une méthode <code>ValidateMovieForAddition</code>. Où la places-tu, et comment l'appelles-tu, pour que <code>AddMovie</code> se lise le plus clairement possible ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">
+          <p class="lead">Ce n'est pas le contenu de la validation qui est discuté, c'est la lecture. <code>AddMovie</code> doit se lire de haut en bas comme une suite d'étapes : on refuse d'abord ce qui est invalide, puis on déroule le cas nominal.</p>
+          <ul>
+            <li><strong>La validation en premier</strong> : c'est la première ligne de <code>AddMovie</code>, avant tout accès aux données. Une entrée invalide ne doit déclencher aucune requête.</li>
+            <li><strong>Un seul niveau d'abstraction par méthode</strong> : <code>AddMovie</code> enchaîne des étapes nommées (valider, vérifier le doublon, créer, enregistrer). Le détail de chaque étape est dans une méthode à part. Mélanger des <code>string.IsNullOrWhiteSpace</code> et des appels au repository dans la même méthode brouille la lecture.</li>
+            <li><strong>Règle de lecture descendante</strong> : la méthode privée appelée se place juste sous la méthode qui l'appelle, pas en bas du fichier ni au milieu d'autres méthodes publiques. On lit le fichier comme un article : le titre, puis le détail.</li>
+            <li><strong>Un nom qui dit ce qui se passe</strong> : une méthode qui lève une exception se nomme <code>EnsureIsValid</code> ou <code>ThrowIfInvalid</code>. Une méthode qui renvoie un résultat se nomme <code>Validate</code> et son retour est utilisé. Un <code>Validate…</code> appelé sans utiliser sa valeur de retour, ou qui renvoie <code>bool</code> sans que personne ne le teste, est un piège classique.</li>
+            <li><strong>Deux validations, deux étapes</strong> : la forme de l'entrée (champs obligatoires, espaces) et la règle métier (pas de doublon) n'ont pas le même coût ni la même nature. Les regrouper dans une seule méthode cache un accès à la base dans ce qui ressemble à un contrôle en mémoire.</li>
+          </ul>
+<pre><code><span class="k">public async</span> Task&lt;Movie&gt; AddMovieAsync(AddMovieRequest request, CancellationToken ct)
+{
+    EnsureRequestIsValid(request);
+    <span class="k">await</span> EnsureMovieDoesNotExistAsync(request.Title, request.DirectorId, ct);
+
+    <span class="k">var</span> movie = Movie.Create(request.Title, request.DirectorId);
+    <span class="k">return await</span> _movieRepository.AddAsync(movie, ct);
+}
+
+<span class="k">private static void</span> EnsureRequestIsValid(AddMovieRequest request)
+{
+    <span class="k">if</span> (<span class="k">string</span>.IsNullOrWhiteSpace(request.Title))
+        <span class="k">throw new</span> InvalidMovieTitleException();
+}
+
+<span class="k">private async</span> Task EnsureMovieDoesNotExistAsync(<span class="k">string</span> title, <span class="k">int</span> directorId, CancellationToken ct)
+{
+    <span class="k">if</span> (<span class="k">await</span> _movieRepository.ExistsAsync(title, directorId, ct))
+        <span class="k">throw new</span> DuplicateMovieException();
+}</code></pre>
+          <ul>
+            <li>Aller plus loin : sortir la validation de forme du service. Un validateur dédié (FluentValidation, ou les attributs <code>[Required]</code> avec <code>[ApiController]</code>) répond 400 avant même d'appeler le service.</li>
+            <li>Ou la mettre dans le domaine : une factory <code>Movie.Create(...)</code> ou un Value Object <code>MovieTitle</code> refuse un titre vide. Un film invalide ne peut alors plus exister, quel que soit l'appelant.</li>
+          </ul>
+          <div class="note tip"><strong>Méthode pour répondre</strong>Ouvre ton code et lis <code>AddMovie</code> à voix haute. Si tu dois sauter ailleurs dans le fichier pour comprendre l'ordre des étapes, ou si une ligne mélange détail technique et intention métier, c'est ce qu'il faut réorganiser.</div>
+        </div>
+      </details>
+
       <details class="q" data-id="exception-mw">
         <summary><span class="state"></span><span class="q-text">Qu'est-ce qu'un middleware en ASP.NET Core ? À quoi sert un middleware de gestion des exceptions ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="a">
@@ -631,7 +670,7 @@ details.q[open] .chev { transform: rotate(180deg); }
         </div>
       </details>
 
-      <details class="q" data-id="validation-sql">
+      <details class="q" data-id="validation-sql" data-hot>
         <summary><span class="state"></span><span class="q-text">Avec une base SQL Server volumineuse, comment organiser les validations avant un ajout (valeurs obligatoires, doublons) ?</span><span class="q-meta"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="a">
           <p class="lead">Du moins cher au plus cher : d'abord les contrôles en mémoire, puis une requête ciblée, et la base comme dernier garde-fou.</p>

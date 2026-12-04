@@ -11,7 +11,7 @@ Elle regroupe les thèmes classiques de ces entretiens sous forme de questions d
 | Section | Thèmes abordés |
 |---|---|
 | Parcours & environnement | Exemples de questions ouvertes sur l'expérience du candidat (sans réponse) |
-| Questions .NET | Logging transverse, `CancellationToken`, middlewares et gestion des exceptions |
+| Questions .NET | Logging transverse, `CancellationToken`, place et appel de la validation dans une méthode, middlewares et gestion des exceptions |
 | Thread safety & montée en charge | Thread safety d'un repository en mémoire, `lock`, passage à plusieurs instances, éviter les `GetAll`, validations avec SQL Server, évolution du repository |
 | Modélisation de la base | Tables et colonnes, relation de location, ID interne vs identifiant public, génération d'identifiants |
 | Exercices SQL | Requêtes sans IDE (`JOIN`, `GROUP BY`, `HAVING`, tri), `ORDER BY` en sous-requête, agrégats dans un `WHERE`, index, procédures stockées |
